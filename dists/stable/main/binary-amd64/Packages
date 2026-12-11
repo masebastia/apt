@@ -148,3 +148,43 @@ Description: USB device information and driver finder for the desktop
  the system light or dark style and is available in the official languages of
  the European countries.
 
+Package: confusb
+Architecture: all
+Version: 0.2.4-1
+Priority: optional
+Section: utils
+Maintainer: masebastia <msebastia@protonmail.com>
+Installed-Size: 1808
+Depends: gir1.2-adw-1, gir1.2-graphene-1.0, gir1.2-gtk-4.0, gir1.2-gudev-1.0, kmod, python3-gi, udev, usbutils, init-system-helpers (>= 1.52), python3:any
+Recommends: pkexec
+Suggests: adb, flatpak, fwupd, gir1.2-gstreamer-1.0, gstreamer1.0-pipewire, pipewire-bin
+Filename: pool/main/c/confusb/confusb_0.2.4-1_all.deb
+Size: 290964
+MD5sum: dfe3caee6652136fd92fb6499c68b034
+SHA1: 25ff181d0f806c99a550e5e108f10e8665f7cd9a
+SHA256: 00589013cd6a0d0074c79c663d1e0ce37e735ec1688c80b28f824c07aa7eadc4
+SHA512: 058d9bee1ba8af747e819a347e5e9279c2a540e9f2faec5b3ed0c43f80d3a7038a20ac1e575e5fdcc81438dc95a50f2f1baef6d0bbeadcf85cc5c44b0ace3511
+Homepage: https://github.com/masebastia/confusb
+Description: USB device information and driver finder for the desktop
+ confusb watches the USB connections. The first time a device is plugged in
+ it offers (with a notification, or a window, as configured) everything the
+ system knows about it: descriptors, interfaces, kernel driver and modules,
+ device nodes, power state, udev properties, the full lsusb output and, for
+ storage drives, capacity and partitions. Known devices are not offered again,
+ and storage drives are opened with the default application.
+ .
+ For an Android phone it also reads its hardware data through adb (model,
+ Android version, processor, memory, screen, battery, storage).
+ .
+ It also looks for the driver and the applications needed to use the device,
+ using a built-in catalogue by USB class and manufacturer plus Debian and
+ Flatpak packages and fwupd firmware support. It shows what is already
+ installed and lets you install, open or try each application. For instance,
+ with a smart card reader it detects that pcscd is missing and offers to
+ install it.
+ .
+ The watching service is small and does not load the toolkit; the windows are
+ a separate process that leaves the memory when closed. The interface follows
+ the system light or dark style and is available in the official languages of
+ the European countries.
+
