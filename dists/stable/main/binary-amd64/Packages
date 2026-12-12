@@ -116,6 +116,52 @@ Description: USB device information and driver finder for the desktop
 
 Package: confusb
 Architecture: all
+Version: 0.2.11-1
+Priority: optional
+Section: utils
+Maintainer: Marcos Sebastiá <msebastia@protonmail.com>
+Installed-Size: 2313
+Depends: gir1.2-adw-1, gir1.2-graphene-1.0, gir1.2-gtk-4.0, gir1.2-gudev-1.0, kmod, python3-gi, udev, usbutils, init-system-helpers (>= 1.52), python3:any
+Recommends: pkexec
+Suggests: adb, flatpak, fwupd, gir1.2-gstreamer-1.0, gstreamer1.0-pipewire, pipewire-bin
+Filename: pool/main/c/confusb/confusb_0.2.11-1_all.deb
+Size: 382772
+MD5sum: ab4a2641542b02f47ad6185e2aeb256f
+SHA1: 4d85b74bdef7cbe90ded183e5753c9764101c43b
+SHA256: 0b8aeb8e2a5503f03dd61adae0f5d71046a6afe3afdb0724020b34dcd0849fdc
+SHA512: 656794620d46acded5eb65917d5dbe0cae41cf31b757829a8056fa92f33ef79d56dafb42c2dc6607fb0b501a232134bbd2154f917669efffec57544c1b3d598f
+Homepage: https://github.com/masebastia/confusb
+Description: USB device information and driver finder for the desktop
+ confusb watches the USB connections. The first time a device is plugged in
+ it offers (with a notification, or a window, as configured) everything the
+ system knows about it: descriptors, interfaces, kernel driver and modules,
+ device nodes, power state, udev properties, the full lsusb output and, for
+ storage drives, capacity and partitions. Known devices are not offered again,
+ and storage drives are opened with the default application.
+ .
+ For an Android phone it also reads its hardware data through adb (model,
+ Android version, processor, memory, screen, battery, storage).
+ .
+ It also looks for the driver and the applications needed to use the device,
+ using a built-in catalogue by USB class and manufacturer plus Debian and
+ Flatpak packages and fwupd firmware support. It shows what is already
+ installed and lets you install, open or try each application. For instance,
+ with a smart card reader it detects that pcscd is missing and offers to
+ install it.
+ .
+ The window also shows the live activity of every connected device and
+ whether a device can be configured. For a camera that is detected but does
+ not work in the applications, it checks step by step (device node,
+ permissions, PipeWire, WirePlumber and the camera portal) where the chain
+ breaks and offers a button to fix it.
+ .
+ The watching service is small and does not load the toolkit; the windows are
+ a separate process that leaves the memory when closed. The interface follows
+ the system light or dark style and is available in the official languages of
+ the European countries.
+
+Package: confusb
+Architecture: all
 Version: 0.2.2-1
 Priority: optional
 Section: utils
