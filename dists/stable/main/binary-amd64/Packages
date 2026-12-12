@@ -280,3 +280,49 @@ Description: USB device information and driver finder for the desktop
  the system light or dark style and is available in the official languages of
  the European countries.
 
+Package: confusb
+Architecture: all
+Version: 0.2.7-1
+Priority: optional
+Section: utils
+Maintainer: Marcos Sebastiá <msebastia@protonmail.com>
+Installed-Size: 1980
+Depends: gir1.2-adw-1, gir1.2-graphene-1.0, gir1.2-gtk-4.0, gir1.2-gudev-1.0, kmod, python3-gi, udev, usbutils, init-system-helpers (>= 1.52), python3:any
+Recommends: pkexec
+Suggests: adb, flatpak, fwupd, gir1.2-gstreamer-1.0, gstreamer1.0-pipewire, pipewire-bin
+Filename: pool/main/c/confusb/confusb_0.2.7-1_all.deb
+Size: 323236
+MD5sum: 125ceee7e79407dcd1e9c773ef82a896
+SHA1: 11cdd7b23961ea7ac118869d1480312c7c2a3b7c
+SHA256: 6e889146d658dc165710d017469e22fbff979b0bd3ad926a1635972243234235
+SHA512: 03a96fedb1593c20aa90fea36c05346ab57c2e0428fc78d833e61c857a474c7313d3d8a3818d565c4aa35bcae84c0d7a29320d1463b2ea0914eee69e084c2956
+Homepage: https://github.com/masebastia/confusb
+Description: USB device information and driver finder for the desktop
+ confusb watches the USB connections. The first time a device is plugged in
+ it offers (with a notification, or a window, as configured) everything the
+ system knows about it: descriptors, interfaces, kernel driver and modules,
+ device nodes, power state, udev properties, the full lsusb output and, for
+ storage drives, capacity and partitions. Known devices are not offered again,
+ and storage drives are opened with the default application.
+ .
+ For an Android phone it also reads its hardware data through adb (model,
+ Android version, processor, memory, screen, battery, storage).
+ .
+ It also looks for the driver and the applications needed to use the device,
+ using a built-in catalogue by USB class and manufacturer plus Debian and
+ Flatpak packages and fwupd firmware support. It shows what is already
+ installed and lets you install, open or try each application. For instance,
+ with a smart card reader it detects that pcscd is missing and offers to
+ install it.
+ .
+ The window also shows the live activity of every connected device and
+ whether a device can be configured. For a camera that is detected but does
+ not work in the applications, it checks step by step (device node,
+ permissions, PipeWire, WirePlumber and the camera portal) where the chain
+ breaks and offers a button to fix it.
+ .
+ The watching service is small and does not load the toolkit; the windows are
+ a separate process that leaves the memory when closed. The interface follows
+ the system light or dark style and is available in the official languages of
+ the European countries.
+
