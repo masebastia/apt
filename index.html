@@ -16,7 +16,20 @@ echo "deb [signed-by=/usr/share/keyrings/masebastia-archive-keyring.gpg] https:/
 sudo apt update
 sudo apt install confusb        # un escritorio
 sudo apt install confusb-web    # un servidor sin pantalla (por ssh)</pre>
-<p>En un servidor, para verlo desde la red local el administrador tiene que abrir a mano el puerto (8420/tcp) en su
-cortafuegos, si tiene uno: <code>confusb</code> no toca cortafuegos, a propósito. Más en el
-<a href="https://github.com/masebastia/apt#un-servidor-por-ssh">README</a>.</p>
+<h2>Un servidor (por ssh)</h2>
+<p>Instalar el paquete no basta: <code>confusb-web</code> no abre ningún puerto hasta que el administrador lo habilita.
+Todos los pasos son necesarios (Debian 13 o derivada, amd64 o arm64, usuario con <code>sudo</code>):</p>
+<ol>
+<li>Entra por ssh y añade el repositorio como arriba (si no hay <code>curl</code>: <code>sudo apt install curl ca-certificates</code>).</li>
+<li>Instala <code>confusb-web</code> (no <code>confusb</code>, que arrastra GTK).</li>
+<li>Habilítalo en la red: <code>sudo confusb --web enable --listen 0.0.0.0 --port 8420</code>.</li>
+<li>Abre el puerto <code>8420/tcp</code> a mano en el cortafuegos, solo para tu red local (<code>confusb</code> no toca
+cortafuegos, a propósito) y nunca a Internet.</li>
+<li>Activa HTTPS con un certificado propio (recomendado: sin él la contraseña viaja en claro).</li>
+<li>Abre <code>https://IP-DEL-SERVIDOR:8420/#token=…</code> (la dirección con la contraseña sale de
+<code>sudo confusb --web url</code>; con <code>http://</code> si no hiciste el paso 5).</li>
+</ol>
+<p>Las órdenes exactas de cada paso, cómo hacer el certificado y qué hacer si no abre están en el
+<a href="https://github.com/masebastia/apt#un-servidor-por-ssh">README</a> y en
+<a href="https://github.com/masebastia/confusb/blob/main/README.es.md#acceso-web-para-servidores">Acceso web para servidores</a>.</p>
 <p>Huella de la clave: <code>2A3D 246B 679C B1FF 91D0 3FCD 0CD8 83ED CF15 66FA</code></p></body></html>
