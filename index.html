@@ -4,12 +4,19 @@
 <style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}
 pre{background:#0a1120;color:#e6edf3;padding:1rem;border-radius:8px;overflow:auto}</style></head>
 <body><h1>Repositorio APT de masebastia</h1>
-<p>Paquetes <code>.deb</code> para Debian 13 y derivadas. Aplicaciones: <a href="https://github.com/masebastia/confusb">confusb</a>.</p>
+<p>Paquetes <code>.deb</code> para Debian 13 y derivadas. Aplicaciones: <a href="https://github.com/masebastia/confusb">confusb</a>,
+para el escritorio (<code>confusb</code>) y para un servidor sin pantalla (<code>confusb-web</code>). <strong>El repositorio es el
+mismo para los dos</strong>: se añade igual y solo cambia el paquete que se instala.</p>
 <p>Instrucciones completas en el <a href="https://github.com/masebastia/apt#readme">README</a>. Resumen:</p>
 <pre>sudo install -d -m 0755 /usr/share/keyrings
 sudo curl -fsSL -o /usr/share/keyrings/masebastia-archive-keyring.gpg \
     https://masebastia.github.io/apt/masebastia-archive-keyring.gpg
 echo "deb [signed-by=/usr/share/keyrings/masebastia-archive-keyring.gpg] https://masebastia.github.io/apt stable main" \
     | sudo tee /etc/apt/sources.list.d/masebastia.list
-sudo apt update &amp;&amp; sudo apt install confusb</pre>
+sudo apt update
+sudo apt install confusb        # un escritorio
+sudo apt install confusb-web    # un servidor sin pantalla (por ssh)</pre>
+<p>En un servidor, para verlo desde la red local hay que dejar pasar el puerto (8420/tcp) en su cortafuegos:
+<code>confusb</code> no lo toca, lo abres tú (mejor solo a tu red local). Más en el
+<a href="https://github.com/masebastia/apt#un-servidor-por-ssh">README</a>.</p>
 <p>Huella de la clave: <code>2A3D 246B 679C B1FF 91D0 3FCD 0CD8 83ED CF15 66FA</code></p></body></html>
