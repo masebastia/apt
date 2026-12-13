@@ -49,9 +49,10 @@ gráfico y **no abre ningún puerto hasta que lo habilitas**:
     sudo confusb --web enable --listen 0.0.0.0 --port 8420   # visible desde la red local (por defecto, solo desde el propio servidor)
     sudo confusb --web url                                   # la dirección con la contraseña, para abrirla en el navegador
 
-Para verlo desde el equipo del administrador en la red local hay que **dejar pasar el puerto en el cortafuegos del servidor**
-(8420/tcp, o el de `--port`), si tiene uno. confusb no toca el cortafuegos: lo abres tú, y mejor solo a tu red local y no
-a todo el mundo. Por ejemplo, con ufw (cambia la red por la tuya):
+Para verlo desde el equipo del administrador en la red local, **el puerto se abre a mano en el cortafuegos del servidor**
+(8420/tcp, o el de `--port`), si tiene uno: lo tiene que hacer el administrador del servidor o de la red. confusb **no
+abre ni cambia cortafuegos, a propósito**: son una parte delicada del sistema y la responsabilidad de tocarlos es de quien
+los administra. Ábrelo solo para tu red local y no para todo el mundo. Por ejemplo, con ufw (cambia la red por la tuya):
 
     sudo ufw allow from 192.168.1.0/24 to any port 8420 proto tcp
 

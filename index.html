@@ -16,7 +16,7 @@ echo "deb [signed-by=/usr/share/keyrings/masebastia-archive-keyring.gpg] https:/
 sudo apt update
 sudo apt install confusb        # un escritorio
 sudo apt install confusb-web    # un servidor sin pantalla (por ssh)</pre>
-<p>En un servidor, para verlo desde la red local hay que dejar pasar el puerto (8420/tcp) en su cortafuegos:
-<code>confusb</code> no lo toca, lo abres tú (mejor solo a tu red local). Más en el
+<p>En un servidor, para verlo desde la red local el administrador tiene que abrir a mano el puerto (8420/tcp) en su
+cortafuegos, si tiene uno: <code>confusb</code> no toca cortafuegos, a propósito. Más en el
 <a href="https://github.com/masebastia/apt#un-servidor-por-ssh">README</a>.</p>
 <p>Huella de la clave: <code>2A3D 246B 679C B1FF 91D0 3FCD 0CD8 83ED CF15 66FA</code></p></body></html>
