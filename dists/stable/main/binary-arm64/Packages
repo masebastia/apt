@@ -138,6 +138,34 @@ Description: USB device information and driver finder (common files)
  Install confusb for the desktop application, or confusb-web to see the
  devices from a web browser on a server.
 
+Package: confusb-common
+Architecture: all
+Version: 0.2.17-1
+Priority: optional
+Section: utils
+Source: confusb
+Maintainer: Marcos Sebastiá <msebastia@protonmail.com>
+Installed-Size: 2352
+Depends: kmod, python3-gi, udev, usbutils, python3:any
+Suggests: adb, flatpak, fwupd
+Breaks: confusb (<< 0.2.12-1)
+Replaces: confusb (<< 0.2.12-1)
+Filename: pool/main/c/confusb/confusb-common_0.2.17-1_all.deb
+Size: 387788
+MD5sum: 5a8fee362b252a09e73752d53f96a00f
+SHA1: 32b8c9f3e545e6e5c47b347b29d0a2eede206bcb
+SHA256: 98e1ff50e3f18ff698b2669dc4d756beb0ad4267ce1fafa52fd642028aa06bc2
+SHA512: 37747e798ae39a7b06bb5f891913880e8a6081bda62a4995b6d436544b30106dea6ed250ce5bab14696c1090a86195d31c5227bc24a03882922e896bc26dec2b
+Homepage: https://github.com/masebastia/confusb
+Description: USB device information and driver finder (common files)
+ The part of confusb that does not need a graphical toolkit: the command
+ line (confusb --list, --dump, --version), the knowledge about USB devices,
+ the search for drivers and applications, the translations and the manual
+ page.
+ .
+ Install confusb for the desktop application, or confusb-web to see the
+ devices from a web browser on a server.
+
 Package: confusb-web
 Architecture: all
 Version: 0.2.12-1
@@ -283,6 +311,42 @@ MD5sum: cd2cd2de173f529a10653f92633d77c1
 SHA1: d7ad4f464f54937c31c726abd449b9d4ebda7684
 SHA256: 4275eca1a31cd0d45870e81a62869fb0f338006028c611949a51d00776eabc3b
 SHA512: a0469224d19470088db968b4f2bbf5c4f40264a15c35cb5b446e43f2f0a8d3944312954cd850f8de7ab054c1e6a420b7aed9f363c724bb602e0a38ded5af7714
+Homepage: https://github.com/masebastia/confusb
+Description: USB devices in the web browser, for servers
+ A system service that shows what confusb knows about the USB devices of a
+ computer without a screen: the devices and their full detail, the USB ports,
+ the live activity, the processor and the RAM, the log of connections and
+ the suggested drivers and applications. With the actions allowed it also
+ installs what confusb suggests.
+ .
+ The service starts with the package but opens no port until the web access
+ is enabled with "confusb --web enable". By default it listens only on this
+ computer, and it always asks for a password (a token only root can read).
+ Optionally it serves HTTPS.
+ .
+ To see it from another computer, the administrator has to open its port by
+ hand in the firewall of the server: confusb never changes firewalls, it only
+ warns and prints the commands.
+ .
+ It does not need a graphical toolkit: only the files of confusb-common.
+
+Package: confusb-web
+Architecture: all
+Version: 0.2.17-1
+Priority: optional
+Section: utils
+Source: confusb
+Maintainer: Marcos Sebastiá <msebastia@protonmail.com>
+Installed-Size: 174
+Depends: confusb-common (= 0.2.17-1), python3:any
+Breaks: confusb (<< 0.2.12-1)
+Replaces: confusb (<< 0.2.12-1)
+Filename: pool/main/c/confusb/confusb-web_0.2.17-1_all.deb
+Size: 50344
+MD5sum: 20ad85928ca1e87d102f83ebda2f2aa1
+SHA1: 29ade209665d825ad4755aca978b3d19fc5ccbbb
+SHA256: c0277d2a77e4bab5b39c844bbf8ab93a6a9ed9172ebe1087d4902f9f78baf56d
+SHA512: 2c601881a5632c37f656884aa6a2120a381046208a982d9889476d612cbeb0289c3f894ca59fba3879c2d78441d366acf4c10cde2901537e0c70f14ab0bddfba
 Homepage: https://github.com/masebastia/confusb
 Description: USB devices in the web browser, for servers
  A system service that shows what confusb knows about the USB devices of a
@@ -664,6 +728,52 @@ MD5sum: d611277a897a97b05fb32d12d302df83
 SHA1: 549ead6d66fd7ef582f430340e1c3d38201e8dd1
 SHA256: 5098262c06e6570f4ee76da216334623d6f8064e775518cf99f9fdc54fe8b8ba
 SHA512: e99a7938e8559e949f952cf3415a1dda0b4ef140a564cc464c0705b9621836634217057bad2f50166d8e4af186918a004766e55ac1052b5f5637f80932ae4d47
+Homepage: https://github.com/masebastia/confusb
+Description: USB device information and driver finder for the desktop
+ confusb watches the USB connections. The first time a device is plugged in
+ it offers (with a notification, or a window, as configured) everything the
+ system knows about it: descriptors, interfaces, kernel driver and modules,
+ device nodes, power state, udev properties, the full lsusb output and, for
+ storage drives, capacity and partitions. Known devices are not offered again,
+ and storage drives are opened with the default application.
+ .
+ For an Android phone it also reads its hardware data through adb (model,
+ Android version, processor, memory, screen, battery, storage).
+ .
+ It also looks for the driver and the applications needed to use the device,
+ using a built-in catalogue by USB class and manufacturer plus Debian and
+ Flatpak packages and fwupd firmware support. It shows what is already
+ installed and lets you install, open or try each application. For instance,
+ with a smart card reader it detects that pcscd is missing and offers to
+ install it.
+ .
+ The window also shows the live activity of every connected device and
+ whether a device can be configured. For a camera that is detected but does
+ not work in the applications, it checks step by step (device node,
+ permissions, PipeWire, WirePlumber and the camera portal) where the chain
+ breaks and offers a button to fix it.
+ .
+ The watching service is small and does not load the toolkit; the windows are
+ a separate process that leaves the memory when closed. The interface follows
+ the system light or dark style and is available in the official languages of
+ the European countries.
+
+Package: confusb
+Architecture: all
+Version: 0.2.17-1
+Priority: optional
+Section: utils
+Maintainer: Marcos Sebastiá <msebastia@protonmail.com>
+Installed-Size: 284
+Depends: confusb-common (= 0.2.17-1), gir1.2-adw-1, gir1.2-graphene-1.0, gir1.2-gtk-4.0, gir1.2-gudev-1.0, python3-gi, init-system-helpers (>= 1.52), python3:any
+Recommends: pkexec
+Suggests: gir1.2-gstreamer-1.0, gstreamer1.0-pipewire, pipewire-bin
+Filename: pool/main/c/confusb/confusb_0.2.17-1_all.deb
+Size: 72412
+MD5sum: 89446def3a2c761f81a799a4c6bb8897
+SHA1: b4c12bdbc839d0617e5686a475bf993760163a3d
+SHA256: 3f5050f00fe7f0d7854fe55ca9fe7430753f2b7ae2042d0804597511b4774b1f
+SHA512: 9342e7f933110af8295a95a7ce11352cad05eddde7683bd57c5595ff59461d0caa641604a317bcb652d20c96ee731a3d6aa34cce0aac40e1019c71ac46813933
 Homepage: https://github.com/masebastia/confusb
 Description: USB device information and driver finder for the desktop
  confusb watches the USB connections. The first time a device is plugged in
